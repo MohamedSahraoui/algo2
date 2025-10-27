@@ -1,0 +1,129 @@
+Algorithm Problem2_Dot_Product_And_Orthogonality
+
+// ====== Declaration of Variables ======
+Variables
+    n, i : Integer
+    v1, v2 : Array[1..100] of Real
+    ps : Real
+
+// ====== Start of Main Algorithm ======
+Begin
+    Write("Enter the number of elements in the vectors: ")
+    Read(n)
+
+    // --- Input Vector v1 ---
+    For i := 1 to n do
+        Write("Enter element ", i, " of vector v1: ")
+        Read(v1[i])
+    EndFor
+
+    // --- Input Vector v2 ---
+    For i := 1 to n do
+        Write("Enter element ", i, " of vector v2: ")
+        Read(v2[i])
+    EndFor
+
+
+    // ====== Using the PROCEDURE version ======
+    Call dot_product(v1, v2, n, ps)
+
+    Write("Dot product using procedure = ", ps)
+    If ps = 0 Then
+        Write("Vectors are orthogonal (procedure check).")
+    Else
+        Write("Vectors are not orthogonal (procedure check).")
+    EndIf
+
+
+    // ====== Using the FUNCTION version ======
+    ps := dot_product_function(v1, v2, n)
+
+    Write("Dot product using function = ", ps)
+    If ps = 0 Then
+        Write("Vectors are orthogonal (function check).")
+    Else
+        Write("Vectors are not orthogonal (function check).")
+    EndIf
+
+End
+
+
+// ====== Procedure Definition ======
+Procedure dot_product(v1, v2, n, ps)
+Variables
+    i : Integer
+Begin
+    ps := 0
+    For i := 1 to n do
+        ps := ps + (v1[i] * v2[i])
+    EndFor
+End
+
+
+// ====== Function Definition ======
+Function dot_product_function(v1, v2, n) : Real
+Variables
+    i : Integer
+    somme : Real
+Begin
+    somme := 0
+    For i := 1 to n do
+        somme := somme + (v1[i] * v2[i])
+    EndFor
+    Return somme
+End
+
+///////////////////////////////////////////////
+
+
+
+Algorithm Dot_Product_Orthogonality
+
+Variables
+    n, m, i, j : Integer
+    ps : Real
+    v1, v2 : Array[1..100] of Real
+
+Begin
+    Write("Enter the number of pairs of vectors to test: ")
+    Read(m)
+
+    For j := 1 to m do
+        WriteLine("---- Pair ", j, " ----")
+
+        Write("Enter the dimension of the vectors: ")
+        Read(n)
+
+        // --- Input elements of the first vector ---
+        WriteLine("Enter elements of vector 1:")
+        For i ← 1 to n do
+            Write("v1[", i, "] = ")
+            Read(v1[i])
+        EndFor
+
+        // --- Input elements of the second vector ---
+        WriteLine("Enter elements of vector 2:")
+        For i ← 1 to n do
+            Write("v2[", i, "] = ")
+            Read(v2[i])
+        EndFor
+
+        // --- Compute the dot product directly here ---
+        ps := 0
+        For i := 1 to n do
+            ps := ps + v1[i] * v2[i]
+        EndFor
+
+        // --- Display the dot product ---
+        WriteLine("Dot product = ", ps)
+
+        // --- Determine if vectors are orthogonal ---
+        If ps = 0 Then
+            WriteLine("Vectors are orthogonal.")
+        Else
+            WriteLine("Vectors are not orthogonal.")
+        EndIf
+
+        WriteLine(" ")
+    EndFor
+End
